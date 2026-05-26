@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.ClientFormController"
+      spacing="12"
+      prefWidth="400" prefHeight="400"
+      style="-fx-background-color: #f0f4f8;">
+
+    <padding><Insets top="25" right="30" bottom="25" left="30"/></padding>
+
+    <Label fx:id="titleLabel" text="Новый клиент"
+           style="-fx-font-size: 15; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <GridPane hgap="10" vgap="10">
+        <Label text="ФИО *:"        GridPane.rowIndex="0" GridPane.columnIndex="0" prefWidth="140"/>
+        <TextField fx:id="fullNameField"  GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="220"/>
+
+        <Label text="Паспорт *:"    GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="passportField"  GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Телефон:"      GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="phoneField"     GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Email:"        GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="emailField"     GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Дата рождения:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="birthDateField" GridPane.rowIndex="4" GridPane.columnIndex="1"
+                   promptText="ГГГГ-ММ-ДД"/>
+
+        <Label text="Адрес:"        GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="addressField"   GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label text="* — обязательные поля" style="-fx-font-size: 11; -fx-text-fill: #7f8c8d;"/>
+
+    <Label fx:id="errorLabel" text=""
+           style="-fx-text-fill: red; -fx-font-size: 12;"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Отмена" onAction="#handleCancel"
+                style="-fx-cursor: hand;"/>
+        <Button fx:id="saveButton" text="Сохранить" onAction="#handleSave"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-cursor: hand;"/>
+    </HBox>
+</VBox>

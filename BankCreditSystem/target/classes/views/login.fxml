@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.LoginController"
+      spacing="15"
+      alignment="CENTER"
+      prefWidth="380" prefHeight="300"
+      style="-fx-background-color: #f0f4f8;">
+
+    <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
+
+    <Label text="Кредитный отдел банка"
+           style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <Label text="Авторизация"
+           style="-fx-font-size: 13; -fx-text-fill: #7f8c8d;"/>
+
+    <!-- Поле логина -->
+    <TextField fx:id="loginField" promptText="Логин"
+               style="-fx-pref-height: 35;"/>
+
+    <!-- Поле пароля — PasswordField скрывает символы -->
+    <PasswordField fx:id="passwordField" promptText="Пароль"
+                   style="-fx-pref-height: 35;"/>
+
+    <!-- Метка для ошибок -->
+    <Label fx:id="errorLabel" text=""
+           style="-fx-text-fill: red; -fx-font-size: 12;"/>
+
+    <Button text="Войти" onAction="#handleLogin"
+            prefWidth="200" prefHeight="35"
+            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 13; -fx-cursor: hand;"/>
+
+    <Button text="Зарегистрироваться" onAction="#handleRegister"
+            prefWidth="200"
+            style="-fx-background-color: transparent; -fx-text-fill: #3498db; -fx-cursor: hand;"/>
+</VBox>

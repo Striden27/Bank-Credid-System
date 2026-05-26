@@ -1,0 +1,16 @@
+/home/denis/Projects/Java/BankCreditSystem/src/main/java/Main.java
+/home/denis/Projects/Java/BankCreditSystem/src/main/java/controllers/ApplicationFormController.java
+/home/denis/Projects/Java/BankCreditSystem/src/main/java/controllers/ClientFormController.java
+/home/denis/Projects/Java/BankCreditSystem/src/main/java/controllers/LoginController.java
+/home/denis/Projects/Java/BankCreditSystem/src/main/java/controllers/MainController.java
+/home/denis/Projects/Java/BankCreditSystem/src/main/java/controllers/RegisterController.java
+/home/denis/Projects/Java/BankCreditSystem/src/main/java/database/ClientDAO.java
+/home/denis/Projects/Java/BankCreditSystem/src/main/java/database/CreditApplicationDAO.java
+/home/denis/Projects/Java/BankCreditSystem/src/main/java/database/DatabaseConnection.java
+/home/denis/Projects/Java/BankCreditSystem/src/main/java/database/EmployeeDAO.java
+/home/denis/Projects/Java/BankCreditSystem/src/main/java/models/Client.java
+/home/denis/Projects/Java/BankCreditSystem/src/main/java/models/CreditApplication.java
+/home/denis/Projects/Java/BankCreditSystem/src/main/java/models/Employee.java
+/home/denis/Projects/Java/BankCreditSystem/src/main/java/services/CreditService.java
+/home/denis/Projects/Java/BankCreditSystem/src/main/java/utils/SceneManager.java
+/home/denis/Projects/Java/BankCreditSystem/src/main/java/utils/Session.java

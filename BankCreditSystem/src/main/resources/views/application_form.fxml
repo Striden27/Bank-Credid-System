@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.ApplicationFormController"
+      spacing="12"
+      prefWidth="420" prefHeight="420"
+      style="-fx-background-color: #f0f4f8;">
+
+    <padding><Insets top="25" right="30" bottom="25" left="30"/></padding>
+
+    <Label text="Новая кредитная заявка"
+           style="-fx-font-size: 15; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <GridPane hgap="10" vgap="10">
+        <Label text="Клиент *:"           GridPane.rowIndex="0" GridPane.columnIndex="0" prefWidth="140"/>
+        <!-- ComboBox показывает список клиентов для выбора -->
+        <ComboBox fx:id="clientBox"        GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="230"/>
+
+        <Label text="Сумма кредита *:"    GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="amountField"     GridPane.rowIndex="1" GridPane.columnIndex="1"
+                   promptText="Например: 300000"/>
+
+        <Label text="Ставка (% годовых) *:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="rateField"        GridPane.rowIndex="2" GridPane.columnIndex="1"
+                   promptText="Например: 12.5"/>
+
+        <Label text="Срок (месяцев) *:"   GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="termField"       GridPane.rowIndex="3" GridPane.columnIndex="1"
+                   promptText="Например: 24"/>
+
+        <Label text="Цель кредита:"       GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="purposeField"    GridPane.rowIndex="4" GridPane.columnIndex="1"
+                   promptText="Автокредит, ипотека..."/>
+    </GridPane>
+
+    <!-- Подсказка с расчётом платежа -->
+    <Label fx:id="paymentHint" text=""
+           style="-fx-font-size: 12; -fx-text-fill: #27ae60;"/>
+
+    <Label fx:id="errorLabel" text=""
+           style="-fx-text-fill: red; -fx-font-size: 12;"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Рассчитать платёж" onAction="#handlePreview"
+                style="-fx-cursor: hand;"/>
+        <Button text="Отмена" onAction="#handleCancel"
+                style="-fx-cursor: hand;"/>
+        <Button text="Создать заявку" onAction="#handleSave"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-cursor: hand;"/>
+    </HBox>
+</VBox>

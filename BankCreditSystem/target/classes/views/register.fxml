@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.RegisterController"
+      spacing="12"
+      alignment="CENTER"
+      prefWidth="380" prefHeight="350"
+      style="-fx-background-color: #f0f4f8;">
+
+    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+    <Label text="Регистрация нового сотрудника"
+           style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <TextField fx:id="fullNameField" promptText="ФИО"/>
+    <TextField fx:id="loginField"    promptText="Логин"/>
+    <PasswordField fx:id="passwordField" promptText="Пароль"/>
+    <PasswordField fx:id="confirmField"  promptText="Повторите пароль"/>
+
+    <Label fx:id="errorLabel" text=""
+           style="-fx-text-fill: red; -fx-font-size: 12;"/>
+
+    <Button text="Зарегистрировать" onAction="#handleRegister"
+            prefWidth="220" prefHeight="35"
+            style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 13; -fx-cursor: hand;"/>
+
+    <Button text="Отмена" onAction="#handleCancel"
+            prefWidth="220"
+            style="-fx-background-color: transparent; -fx-text-fill: #7f8c8d; -fx-cursor: hand;"/>
+</VBox>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<!--
+    Главный экран использует BorderPane:
+    - TOP: верхняя панель с приветствием и кнопкой выхода
+    - CENTER: TabPane с тремя вкладками
+-->
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.MainController"
+            prefWidth="900" prefHeight="600">
+
+    <!-- Верхняя панель -->
+    <top>
+        <HBox spacing="15" alignment="CENTER_LEFT"
+              style="-fx-background-color: #2c3e50; -fx-padding: 10 20 10 20;">
+
+            <Label text="Кредитный отдел банка"
+                   style="-fx-text-fill: white; -fx-font-size: 16; -fx-font-weight: bold;"/>
+
+            <!-- Пружина — растягивается и толкает следующий элемент вправо -->
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="userLabel" text=""
+                   style="-fx-text-fill: #bdc3c7; -fx-font-size: 12;"/>
+
+            <Button text="Выйти" onAction="#handleLogout"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-cursor: hand;"/>
+        </HBox>
+    </top>
+
+    <!-- Вкладки -->
+    <center>
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
+
+            <!-- Вкладка: Клиенты -->
+            <Tab text="Клиенты">
+                <VBox spacing="10">
+                    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+                    <!-- Панель поиска и кнопок -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="clientSearchField" promptText="Поиск по имени или паспорту"
+                                   prefWidth="250" onAction="#handleClientSearch"/>
+                        <Button text="Найти"   onAction="#handleClientSearch"
+                                style="-fx-cursor: hand;"/>
+                        <Button text="Сбросить" onAction="#handleClientReset"
+                                style="-fx-cursor: hand;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="+ Добавить клиента" onAction="#handleAddClient"
+                                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-cursor: hand;"/>
+                        <Button text="Изменить" onAction="#handleEditClient"
+                                style="-fx-cursor: hand;"/>
+                        <Button text="Удалить" onAction="#handleDeleteClient"
+                                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-cursor: hand;"/>
+                    </HBox>
+
+                    <!-- Таблица клиентов -->
+                    <TableView fx:id="clientTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colClientId"       text="ID"        prefWidth="50"/>
+                            <TableColumn fx:id="colClientName"     text="ФИО"       prefWidth="200"/>
+                            <TableColumn fx:id="colClientPassport" text="Паспорт"   prefWidth="120"/>
+                            <TableColumn fx:id="colClientPhone"    text="Телефон"   prefWidth="130"/>
+                            <TableColumn fx:id="colClientEmail"    text="Email"     prefWidth="170"/>
+                            <TableColumn fx:id="colClientBirth"    text="Дата рожд." prefWidth="110"/>
+                        </columns>
+                        <placeholder><Label text="Нет данных"/></placeholder>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- Вкладка: Кредитные заявки -->
+            <Tab text="Кредитные заявки">
+                <VBox spacing="10">
+                    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Статус:"/>
+                        <!-- ComboBox для фильтрации по статусу -->
+                        <ComboBox fx:id="statusFilterBox" prefWidth="160" onAction="#handleStatusFilter"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="+ Новая заявка" onAction="#handleAddApplication"
+                                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-cursor: hand;"/>
+                        <Button text="Изменить статус" onAction="#handleChangeStatus"
+                                style="-fx-cursor: hand;"/>
+                        <Button text="Удалить" onAction="#handleDeleteApplication"
+                                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-cursor: hand;"/>
+                    </HBox>
+
+                    <TableView fx:id="applicationTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colAppId"       text="ID"       prefWidth="50"/>
+                            <TableColumn fx:id="colAppClient"   text="Клиент"   prefWidth="180"/>
+                            <TableColumn fx:id="colAppAmount"   text="Сумма"    prefWidth="120"/>
+                            <TableColumn fx:id="colAppRate"     text="Ставка %"  prefWidth="80"/>
+                            <TableColumn fx:id="colAppTerm"     text="Срок (мес)" prefWidth="90"/>
+                            <TableColumn fx:id="colAppPurpose"  text="Цель"      prefWidth="150"/>
+                            <TableColumn fx:id="colAppStatus"   text="Статус"    prefWidth="100"/>
+                            <TableColumn fx:id="colAppEmployee" text="Сотрудник" prefWidth="150"/>
+                        </columns>
+                        <placeholder><Label text="Нет заявок"/></placeholder>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- Вкладка: Калькулятор кредита -->
+            <Tab text="Калькулятор">
+                <VBox spacing="15" alignment="TOP_LEFT">
+                    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+                    <Label text="Калькулятор ежемесячного платежа"
+                           style="-fx-font-size: 14; -fx-font-weight: bold;"/>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Сумма кредита:" prefWidth="160"/>
+                        <TextField fx:id="calcAmount" promptText="Например: 500000" prefWidth="200"/>
+                    </HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Годовая ставка (%):" prefWidth="160"/>
+                        <TextField fx:id="calcRate" promptText="Например: 12.5" prefWidth="200"/>
+                    </HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Срок (месяцев):" prefWidth="160"/>
+                        <TextField fx:id="calcTerm" promptText="Например: 24" prefWidth="200"/>
+                    </HBox>
+
+                    <Button text="Рассчитать" onAction="#handleCalculate"
+                            prefWidth="200" prefHeight="35"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-cursor: hand;"/>
+
+                    <Label fx:id="calcResult" text=""
+                           style="-fx-font-size: 13; -fx-text-fill: #2c3e50;"/>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+</BorderPane>
